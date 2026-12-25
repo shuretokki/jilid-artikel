@@ -137,8 +137,8 @@
     nums.pos().last(),
   ))
   show heading: it => block(
-    above: 1.15em,
-    below: 0.17em,
+    above: (13.2pt, 11.7pt, 10.2pt).at(calc.min(it.level, 3) - 1),
+    below: 4.65pt,
     sticky: true,
     {
       set par(justify: false, first-line-indent: 0pt)
@@ -265,7 +265,7 @@
   }
   if bibliography != none {
     heading(words.references)
-    set std.bibliography(title: none, style: "ieee")
+    set std.bibliography(title: none, style: "jnteti.csl")
     set text(size: 8pt)
     set par(first-line-indent: 0pt)
     bibliography

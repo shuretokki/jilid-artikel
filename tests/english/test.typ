@@ -14,7 +14,7 @@
 )
 
 = Introduction
-#lorem(80) @contoh-artikel, @result
+#lorem(80) @contoh-artikel @contoh-prosiding @contoh-situs @contoh-buku, @result
 
 #figure(
   table(

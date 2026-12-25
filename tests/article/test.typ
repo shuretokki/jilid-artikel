@@ -38,7 +38,7 @@
 )
 
 = Pendahuluan
-#lorem(180) @contoh-artikel
+#lorem(180) @contoh-artikel @contoh-prosiding @contoh-situs @contoh-buku
 
 = Metodologi
 #lorem(60)

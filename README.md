@@ -73,12 +73,11 @@ in Typst's web app, upload them to your project or choose others:
 )
 ```
 
-## Limits
-
-- References use Typst's IEEE style, which writes "and" and "pp." in
-  Indonesian articles as well.
-
 ## Licence
 
 Code is [MIT](LICENSE). Files in `template/` are MIT-0, which lets you use
 them without attribution.
+
+`src/jnteti.csl` adapts
+[IEEE's citation style](https://github.com/citation-style-language/styles) and
+stays under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
