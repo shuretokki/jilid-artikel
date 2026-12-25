@@ -71,11 +71,13 @@ other journal picks whichever matches `lang`:
 
 ## Options
 
-- `title`, `short-title`: article title, and a shorter one for each footer.
+- `title`, `short-title`: article title, and a shorter one for running text at
+  page edges. `jnteti` and `khazanah-informatika` print it.
 - `authors`: each author's `name`, `affiliation` and optional `email`. Use a
   list for several affiliations. Numbers are added for you.
 - `abstract`, `keywords`: text and list shown under your title.
 - `issue`: `volume`, `number`, `date`, `first-page` and `doi`.
+  `khazanah-informatika` prints no DOI.
 - `dates`: `received`, `revised`, `accepted` and `published`. Each journal
   prints those it uses.
 - `notice`: small text above your title, such as a licence. Only `jnteti` has
@@ -116,8 +118,12 @@ or choose another. EB Garamond is a free stand-in for Garamond.
 
 - `jsinbis` follows its official Word template. Its recent issues had no public
   PDF to compare with. All other layouts were compared with 2026 articles.
-- Only `jnteti` writes references with Indonesian words such as "dan" and
-  "hal.". All others keep English words from their citation styles.
+- References follow each journal's own habit. In Indonesian articles, `jnteti`
+  writes "dan", "hal." and "dkk.", and `jsinbis` writes "dan" between two
+  authors. `khazanah-informatika` keeps English words, as its published
+  articles do.
+- `cakrawala-pendidikan` keeps English words in references, because no recent
+  article in Indonesian was available to compare with.
 - Journal logos are left out.
 
 ## Licence
@@ -125,6 +131,6 @@ or choose another. EB Garamond is a free stand-in for Garamond.
 Code is [MIT](LICENSE). Files in `template/` are MIT-0, which lets you use
 them without attribution.
 
-`src/jnteti.csl` adapts
-[IEEE's citation style](https://github.com/citation-style-language/styles) and
-stays under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+`src/jnteti.csl` and `src/jsinbis.csl` adapt
+[IEEE and Elsevier Harvard citation styles](https://github.com/citation-style-language/styles)
+and stay under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

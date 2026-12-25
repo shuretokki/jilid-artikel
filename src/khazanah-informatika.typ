@@ -1,6 +1,6 @@
 #import "article.typ": (
-  affiliation-lines, author-line, below-baseline, closing,
-  header-rule-tables, in-language, prepare,
+  affiliation-lines, author-line, below-baseline, caption-label,
+  closing, header-rule-tables, in-language, prepare,
 )
 #import "labels.typ"
 
@@ -147,7 +147,7 @@
     )
     set par(first-line-indent: 0pt, justify: false)
     align(center)[
-      #it.supplement #it.counter.display(it.numbering). #it.body
+      #caption-label(it)[. ]#it.body
     ]
   }
   show: header-rule-tables
