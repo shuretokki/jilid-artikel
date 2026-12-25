@@ -158,3 +158,15 @@
 /// - size (length): Text size of the lower line.
 /// -> length
 #let below-baseline(distance, size) = distance - 0.66 * size
+
+/// Print a caption's label and number, or nothing for an unnumbered figure.
+///
+/// - caption (content): Caption element from a show rule.
+/// - end (content): Text between number and caption.
+/// -> none | content
+#let caption-label(caption, end) = {
+  if caption.numbering != none [
+    #caption.supplement
+    #context caption.counter.display(caption.numbering)#end
+  ]
+}

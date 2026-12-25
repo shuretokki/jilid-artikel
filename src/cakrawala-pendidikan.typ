@@ -1,6 +1,6 @@
 #import "article.typ": (
-  affiliation-lines, author-line, below-baseline, closing,
-  header-rule-tables, in-language, prepare,
+  affiliation-lines, author-line, below-baseline, caption-label,
+  closing, header-rule-tables, in-language, prepare,
 )
 #import "labels.typ"
 
@@ -134,7 +134,7 @@
     align(
       if it.kind == table { left } else { center },
       strong[
-        #it.supplement #it.counter.display(it.numbering). #it.body
+        #caption-label(it)[. ]#it.body
       ],
     )
   }

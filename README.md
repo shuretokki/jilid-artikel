@@ -71,11 +71,13 @@ other journal picks whichever matches `lang`:
 
 ## Options
 
-- `title`, `short-title`: article title, and a shorter one for each footer.
+- `title`, `short-title`: article title, and a shorter one for running text at
+  page edges. `jnteti` and `khazanah-informatika` print it.
 - `authors`: each author's `name`, `affiliation` and optional `email`. Use a
   list for several affiliations. Numbers are added for you.
 - `abstract`, `keywords`: text and list shown under your title.
 - `issue`: `volume`, `number`, `date`, `first-page` and `doi`.
+  `khazanah-informatika` prints no DOI.
 - `dates`: `received`, `revised`, `accepted` and `published`. Each journal
   prints those it uses.
 - `notice`: small text above your title, such as a licence. Only `jnteti` has

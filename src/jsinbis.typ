@@ -1,6 +1,6 @@
 #import "article.typ": (
-  affiliation-lines, author-line, below-baseline, closing,
-  header-rule-tables, in-language, prepare,
+  affiliation-lines, author-line, below-baseline, caption-label,
+  closing, header-rule-tables, in-language, prepare,
 )
 #import "labels.typ"
 
@@ -141,7 +141,7 @@
     set text(size: 9pt)
     set par(first-line-indent: 0pt, justify: false)
     align(if it.kind == table { left } else { center })[
-      #it.supplement #it.counter.display(it.numbering). #it.body
+      #caption-label(it)[. ]#it.body
     ]
   }
   show: header-rule-tables
@@ -184,7 +184,10 @@
       text(size: 10pt, weight: "bold", words.abstract)
       v(below-baseline(10.6pt, 9pt), weak: true)
       in-language(abstract, key)
-      let terms = in-language(keywords, key)
+      // a plain list belongs to an article's own language.
+      let terms = if type(keywords) == dictionary {
+        keywords.at(key, default: ())
+      } else if key == lang { keywords } else { () }
       if terms.len() > 0 {
         v(below-baseline(21.8pt, 9pt), weak: true)
         [_*#words.keywords*_: #terms.join[; ]]

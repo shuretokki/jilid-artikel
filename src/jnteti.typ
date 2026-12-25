@@ -1,5 +1,6 @@
 #import "article.typ": (
-  affiliation-lines, author-line, closing, in-language, prepare,
+  affiliation-lines, author-line, caption-label, closing, in-language,
+  prepare,
 )
 #import "labels.typ"
 
@@ -160,15 +161,14 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure(supplement: words.figure)
   show figure.caption: it => context {
-    let number = it.counter.display(it.numbering)
     set par(first-line-indent: 0pt)
     if it.kind == table {
       set text(size: 8pt)
       set par(justify: false)
-      align(center, smallcaps[#it.supplement #number \ #it.body])
+      align(center, smallcaps[#caption-label(it, linebreak())#it.body])
     } else {
       set text(font: fonts.heading, size: 7pt)
-      let caption = [*#it.supplement #number.* #it.body]
+      let caption = [#strong(caption-label(it)[. ])#it.body]
       layout(area => align(
         if measure(caption).width <= area.width { center } else {
           left
