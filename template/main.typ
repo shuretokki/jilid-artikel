@@ -1,4 +1,4 @@
-#import "@preview/jilid-artikel:0.1.0": jnteti
+#import "@preview/jilid-artikel:0.1.1": jnteti
 
 #show: jnteti.with(
   title: [Judul Artikel yang Ringkas, Spesifik, dan Informatif],
