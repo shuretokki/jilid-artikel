@@ -27,7 +27,7 @@ text with yours.
 To use an existing file, add this at its top:
 
 ```typ no-run
-#import "@preview/jilid-artikel:0.1.0": jnteti
+#import "@preview/jilid-artikel:0.1.1": jnteti
 
 #show: jnteti.with(
   title: [Judul Artikel],
@@ -52,7 +52,7 @@ Every journal takes these same options. Replace `jnteti` in your import and
 your show rule with another function name:
 
 ```typ no-run
-#import "@preview/jilid-artikel:0.1.0": jsinbis
+#import "@preview/jilid-artikel:0.1.1": jsinbis
 
 #show: jsinbis.with(
   // keep your options here.
@@ -106,7 +106,7 @@ Where a font is missing, such as in Typst's web app, upload it to your project
 or choose another. EB Garamond is a free stand-in for Garamond.
 
 ```typ no-run
-#import "@preview/jilid-artikel:0.1.0": jnteti
+#import "@preview/jilid-artikel:0.1.1": jnteti
 
 #show: jnteti.with(
   fonts: (body: "TeX Gyre Termes", heading: "TeX Gyre Heros"),
