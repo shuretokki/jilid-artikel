@@ -65,3 +65,7 @@ $RECYCLE.BIN/
 
 .claude/skills/
 
+
+*.pdf
+tests/**/out/
+tests/**/diff/
