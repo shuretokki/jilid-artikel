@@ -4,7 +4,10 @@ Unofficial article layouts for Indonesian university journals.
 
 | Function | Journal | Publisher |
 | --- | --- | --- |
+| `cakrawala-pendidikan` | [Cakrawala Pendidikan](https://journal.uny.ac.id/index.php/cp) | Universitas Negeri Yogyakarta |
 | `jnteti` | [Jurnal Nasional Teknik Elektro dan Teknologi Informasi](https://jurnal.ugm.ac.id/v3/JNTETI) | Universitas Gadjah Mada |
+| `jsinbis` | [Jurnal Sistem Informasi Bisnis](https://ejournal.undip.ac.id/index.php/jsinbis) | Universitas Diponegoro |
+| `khazanah-informatika` | [Khazanah Informatika](https://journals2.ums.ac.id/khif) | Universitas Muhammadiyah Surakarta |
 
 No journal listed here made or approved this package. Check with your journal
 whether it accepts a PDF made with Typst before you submit.
@@ -43,29 +46,62 @@ To use an existing file, add this at its top:
 = Pendahuluan
 ```
 
+## Change journals
+
+Every journal takes these same options. Replace `jnteti` in your import and
+your show rule with another function name:
+
+```typ no-run
+#import "@preview/jilid-artikel:0.1.0": jsinbis
+
+#show: jsinbis.with(
+  // keep your options here.
+)
+```
+
+JSINBIS prints its abstract in English and Indonesian. Give both, and each
+other journal picks whichever matches `lang`:
+
+```typ no-run
+#show: jsinbis.with(
+  abstract: (id: [Isi abstrak.], en: [Abstract text.]),
+  keywords: (id: ("Satu", "Dua"), en: ("One", "Two")),
+)
+```
+
 ## Options
 
 - `title`, `short-title`: article title, and a shorter one for each footer.
 - `authors`: each author's `name`, `affiliation` and optional `email`. Use a
   list for several affiliations. Numbers are added for you.
 - `abstract`, `keywords`: text and list shown under your title.
-- `issue`: `volume`, `number`, `date` and `first-page`.
-- `dates`: `received`, `revised` and `accepted`.
-- `notice`: small text above your title, such as a licence and DOI.
+- `issue`: `volume`, `number`, `date`, `first-page` and `doi`.
+- `dates`: `received`, `revised`, `accepted` and `published`. Each journal
+  prints those it uses.
+- `notice`: small text above your title, such as a licence. Only `jnteti` has
+  this option.
 - `conflicts`, `contributions`, `acknowledgments`: closing sections. Headings
   are added for you.
 - `bibliography`, `appendix`: references, then any extra content.
 - `lang`: `"id"` for Indonesian or `"en"` for English. This changes every
-  label.
-- `fonts`: `body` and `heading`.
+  label. `cakrawala-pendidikan` starts with `"en"`, all others with `"id"`.
+- `fonts`: `body`, plus `heading` for `jnteti` or `header` for `jsinbis` and
+  `khazanah-informatika`.
 
 To let a table or figure span both columns, add `scope: "parent"` to its
 `figure`.
 
 ## Fonts
 
-JNTETI uses Times New Roman and Arial. Where these fonts are missing, such as
-in Typst's web app, upload them to your project or choose others:
+| Function | Fonts |
+| --- | --- |
+| `cakrawala-pendidikan` | Times New Roman |
+| `jnteti` | Times New Roman, Arial |
+| `jsinbis` | Times New Roman, Cambria |
+| `khazanah-informatika` | Garamond, Times New Roman |
+
+Where a font is missing, such as in Typst's web app, upload it to your project
+or choose another. EB Garamond is a free stand-in for Garamond.
 
 ```typ no-run
 #import "@preview/jilid-artikel:0.1.0": jnteti
@@ -75,6 +111,14 @@ in Typst's web app, upload them to your project or choose others:
   // add your title, authors and other options here.
 )
 ```
+
+## Limits
+
+- `jsinbis` follows its official Word template. Its recent issues had no public
+  PDF to compare with. All other layouts were compared with 2026 articles.
+- Only `jnteti` writes references with Indonesian words such as "dan" and
+  "hal.". All others keep English words from their citation styles.
+- Journal logos are left out.
 
 ## Licence
 

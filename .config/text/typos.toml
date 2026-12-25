@@ -5,4 +5,4 @@ extend-exclude = ["flake.lock", ".beads/", ".local/", "tests/", "template/", "sr
 jilid = "jilid"
 
 [default]
-extend-ignore-re = ['''\b[Jj]urnal\b''', '''TeX Gyre Heros''']
+extend-ignore-re = ['''\b(?:[Jj]urnal|Sistem)\b''', '''TeX Gyre Heros''']
