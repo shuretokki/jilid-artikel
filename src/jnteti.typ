@@ -1,10 +1,10 @@
 #import "labels.typ": labels
 #import "validate.typ": check-authors, check-group
 
-#let _blue = rgb(0, 112, 192)
-#let _gray = luma(25%)
-#let _journal = "Jurnal Nasional Teknik Elektro dan Teknologi Informasi"
-#let _issn = [p-ISSN 2301–4156 | e-ISSN 2460–5719]
+#let blue = rgb(0, 112, 192)
+#let gray = luma(25%)
+#let journal = "Jurnal Nasional Teknik Elektro dan Teknologi Informasi"
+#let issn = [p-ISSN 2301–4156 | e-ISSN 2460–5719]
 
 /// Lay out an article for JNTETI, a journal of Universitas Gadjah Mada.
 ///
@@ -103,7 +103,7 @@
       place(top, dy: 0.78cm, {
         set text(size: 9pt, weight: "bold")
         outer-row(
-          text(fill: _blue, _journal),
+          text(fill: blue, journal),
           [#words.page\-#context page-number()],
         )
         v(0.17cm, weak: true)
@@ -127,7 +127,7 @@
         [#authors.first().name: #if short-title == auto {
             title
           } else { short-title }],
-        _issn,
+        issn,
       )
     }),
   )
@@ -147,7 +147,7 @@
         size: 9pt,
         weight: if it.level < 3 { "bold" } else { "regular" },
         style: if it.level == 2 { "italic" } else { "normal" },
-        fill: if it.level == 1 { _blue } else { _gray },
+        fill: if it.level == 1 { blue } else { gray },
       )
       if it.numbering != none [#counter(heading).display(it.numbering) ]
       upper(it.body)
@@ -195,7 +195,7 @@
     {
       set par(leading: 0.44em)
       set text(font: fonts.heading, size: 20pt, weight: "bold")
-      text(fill: _blue, title)
+      text(fill: blue, title)
     }
     v(0.46cm, weak: true)
 
@@ -239,7 +239,7 @@
       font: fonts.heading,
       size: 9pt,
       weight: "bold",
-      fill: _blue,
+      fill: blue,
     )
     pad(x: 0.5cm, {
       [#label(words.abstract) — #abstract]

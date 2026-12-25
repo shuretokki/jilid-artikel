@@ -1,6 +1,6 @@
-#let _author-keys = ("name", "affiliation", "email")
+#let author-keys = ("name", "affiliation", "email")
 
-#let _check-keys(option, val, keys) = {
+#let check-keys(option, val, keys) = {
   assert(
     type(val) == dictionary,
     message: "jilid-artikel: `" + option + "` expects a dictionary",
@@ -19,7 +19,7 @@
 }
 
 #let check-group(option, val, defaults) = {
-  _check-keys(option, val, defaults.keys())
+  check-keys(option, val, defaults.keys())
   defaults + val
 }
 
@@ -33,7 +33,7 @@
       + "such as (name: \"Nama\", affiliation: [Universitas])",
   )
   for author in list {
-    _check-keys("authors", author, _author-keys)
+    check-keys("authors", author, author-keys)
     for key in ("name", "affiliation") {
       assert(
         key in author,

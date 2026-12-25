@@ -23,7 +23,7 @@ text with yours.
 
 To use an existing file, add this at its top:
 
-```typ
+```typ no-run
 #import "@preview/jilid-artikel:0.1.0": jnteti
 
 #show: jnteti.with(
@@ -67,9 +67,12 @@ To let a table or figure span both columns, add `scope: "parent"` to its
 JNTETI uses Times New Roman and Arial. Where these fonts are missing, such as
 in Typst's web app, upload them to your project or choose others:
 
-```typ
+```typ no-run
+#import "@preview/jilid-artikel:0.1.0": jnteti
+
 #show: jnteti.with(
   fonts: (body: "TeX Gyre Termes", heading: "TeX Gyre Heros"),
+  // add your title, authors and other options here.
 )
 ```
 
