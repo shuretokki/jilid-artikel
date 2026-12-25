@@ -1,5 +1,6 @@
 // > Compile-only.
 #import "/lib.typ": jnteti
+#import "/tests/assets/fonts.typ": fonts
 
 #let author = (name: "Penulis", affiliation: [Universitas])
 #let fails-with(message, ..args) = {
@@ -30,3 +31,8 @@
 #fails-with("unknown option `issue.vol`", issue: (vol: 1))
 #fails-with("unknown option `dates.sent`", dates: (sent: "x"))
 #fails-with("unknown option `fonts.title`", fonts: (title: "Arial"))
+#fails-with(
+  "need `id`",
+  abstract: (en: [Abstract]),
+  fonts: fonts,
+)

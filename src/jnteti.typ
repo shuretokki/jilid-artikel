@@ -1,5 +1,7 @@
-#import "labels.typ": labels
-#import "validate.typ": check-authors, check-group
+#import "article.typ": (
+  affiliation-lines, author-line, closing, in-language, prepare,
+)
+#import "labels.typ"
 
 #let blue = rgb(0, 112, 192)
 #let gray = luma(25%)
@@ -22,16 +24,18 @@
   /// email.
   /// -> array | dictionary
   authors: (),
-  /// Abstract as one paragraph. -> content
+  /// Abstract as one paragraph, or one for each language as
+  /// `(id: [...], en: [...])`. -> content | dictionary
   abstract: [],
-  /// Four to eight keywords. -> array
+  /// Four to eight keywords, or a list for each language.
+  /// -> array | dictionary
   keywords: (),
-  /// Issue details: `volume`, `number`, `date` and `first-page`.
+  /// Issue details: `volume`, `number`, `date`, `first-page` and `doi`.
   /// -> dictionary
   issue: (:),
   /// Editorial dates: `received`, `revised` and `accepted`. -> dictionary
   dates: (:),
-  /// Small text above `title` for a licence and DOI. -> none | content
+  /// Small text above `title`, such as a licence. -> none | content
   notice: none,
   /// Conflict of interest statement. -> none | content
   conflicts: none,
@@ -50,27 +54,20 @@
   /// Article text. -> content
   body,
 ) = {
-  assert(
-    lang in labels,
-    message: "jilid-artikel: `lang` must be \"id\" or \"en\"",
+  let article = prepare(
+    labels: labels.jnteti,
+    lang: lang,
+    authors: authors,
+    issue: issue,
+    dates: dates,
+    fonts: fonts,
+    default-fonts: (body: "Times New Roman", heading: "Arial"),
   )
-  let words = labels.at(lang)
-  let authors = check-authors(authors)
-  let issue = check-group("issue", issue, (
-    volume: none,
-    number: none,
-    date: none,
-    first-page: 1,
-  ))
-  let dates = check-group("dates", dates, (
-    received: none,
-    revised: none,
-    accepted: none,
-  ))
-  let fonts = check-group("fonts", fonts, (
-    body: "Times New Roman",
-    heading: "Arial",
-  ))
+  let (words, authors, issue, dates, fonts, contact) = article
+  let notice = (
+    notice,
+    if issue.doi != none [DOI: #issue.doi],
+  ).filter(part => part != none)
 
   let page-number() = here().page() - 1 + issue.first-page
   let outer-row(inner, outer) = context {
@@ -188,8 +185,8 @@
 
   place(top, scope: "parent", float: true, clearance: 0.82cm, {
     set par(first-line-indent: 0pt, justify: false)
-    if notice != none {
-      pad(left: 0.09cm, text(size: 6pt, notice))
+    if notice.len() > 0 {
+      pad(left: 0.09cm, text(size: 6pt, notice.join(linebreak())))
       v(0.46cm, weak: true)
     }
     {
@@ -199,37 +196,22 @@
     }
     v(0.46cm, weak: true)
 
-    let places(author) = if type(author.affiliation) == array {
-      author.affiliation
-    } else { (author.affiliation,) }
-    let affiliations = authors.map(places).flatten().dedup()
     {
       set text(font: fonts.heading, size: 9pt, weight: "bold")
-      authors
-        .map(author => {
-          let marks = places(author).map(p => {
-            str(affiliations.position(a => a == p) + 1)
-          })
-          [#author.name#super(marks.join(","))]
-        })
-        .join[, ]
+      author-line(article)
     }
     v(0.33cm, weak: true)
     set text(size: 7pt)
-    affiliations
-      .enumerate(start: 1)
-      .map(((i, place)) => [#super[#i] #place])
-      .join(linebreak())
+    affiliation-lines(article)
     v(0.28cm, weak: true)
-    let history = dates.pairs().filter(((_, date)) => date != none)
-    if history.len() > 0 [
+    if dates.len() > 0 [
       \[#(
-        history.map(((key, date)) => [#words.at(key): #date]).join[, ]
+        dates.map(((key, date)) => [#words.at(key): #date]).join[, ]
       )\] \
     ]
-    let contact = authors.find(author => "email" in author)
     if contact != none [
-      #words.contact: #contact.name (email: #contact.email)
+      #words.contact: #authors.at(contact).name
+      (email: #authors.at(contact).email)
     ]
     v(0.64cm, weak: true)
 
@@ -242,7 +224,8 @@
       fill: blue,
     )
     pad(x: 0.5cm, {
-      [#label(words.abstract) — #abstract]
+      [#label(words.abstract) — #in-language(abstract, lang)]
+      let keywords = in-language(keywords, lang)
       if keywords.len() > 0 {
         v(0.52cm, weak: true)
         [#label(words.keywords) — #keywords.join[, ].]
@@ -252,26 +235,17 @@
 
   body
 
-  set heading(numbering: none)
-  for (name, statement) in (
-    (words.conflicts, conflicts),
-    (words.contributions, contributions),
-    (words.acknowledgments, acknowledgments),
-  ) {
-    if statement != none {
-      heading(name)
-      statement
-    }
-  }
-  if bibliography != none {
-    heading(words.references)
-    set std.bibliography(title: none, style: "jnteti.csl")
-    set text(size: 8pt)
-    set par(first-line-indent: 0pt)
-    bibliography
-  }
-  if appendix != none {
-    heading(words.appendix)
-    appendix
-  }
+  set std.bibliography(title: none, style: "jnteti.csl")
+  show std.bibliography: set text(size: 8pt)
+  show std.bibliography: set par(first-line-indent: 0pt)
+  closing(
+    words,
+    (
+      conflicts: conflicts,
+      contributions: contributions,
+      acknowledgments: acknowledgments,
+    ),
+    bibliography,
+    appendix,
+  )
 }
