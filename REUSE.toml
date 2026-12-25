@@ -98,7 +98,7 @@ SPDX-FileCopyrightText = "Tri Rianto Utomo"
 SPDX-License-Identifier = "MIT AND MIT-0"
 
 [[annotations]]
-path = ["src/jnteti.csl"]
+path = ["src/jnteti.csl", "src/jsinbis.csl"]
 precedence = "override"
 SPDX-FileCopyrightText = "Citation Style Language contributors"
 SPDX-License-Identifier = "CC-BY-SA-3.0"

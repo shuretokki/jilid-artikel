@@ -203,9 +203,9 @@
     })
   }
 
-  set std.bibliography(title: none, style: "elsevier-harvard")
+  set std.bibliography(title: none, style: "jsinbis.csl")
   show std.bibliography: set par(first-line-indent: 0pt)
-  // `elsevier-harvard` ends some parts with two periods in Typst 0.15.
+  // `jsinbis.csl` ends some parts with two periods in Typst 0.15.
   show std.bibliography: it => {
     show regex("\.\. "): ". "
     it

@@ -44,7 +44,7 @@
 
   [
     = Pendahuluan
-    #lorem(110) @contoh-artikel @contoh-prosiding
+    #lorem(110) @contoh-artikel @contoh-prosiding @contoh-dua
 
     #lorem(60) @contoh-situs @contoh-buku
 
