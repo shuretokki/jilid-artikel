@@ -4,8 +4,8 @@
 )
 #import "labels.typ"
 
-#let _journal = [Jurnal Sistem Informasi Bisnis]
-#let _issn = [p-ISSN: 2502-2377, e-ISSN: 2088-3587]
+#let journal = [Jurnal Sistem Informasi Bisnis]
+#let issn = [p-ISSN: 2502-2377, e-ISSN: 2088-3587]
 
 /// Lay out an article for JSINBIS, a journal of Universitas Diponegoro.
 ///
@@ -87,14 +87,14 @@
         set align(right)
         (
           (
-            _journal,
+            journal,
             if issue.volume != none [Vol. #issue.volume],
             if issue.number != none [No. #issue.number],
             if issue.date != none [(#issue.date)],
           )
             .filter(part => part != none)
             .join[ ],
-          _issn,
+          issn,
           if issue.doi != none [DOI: #issue.doi],
         )
           .filter(line => line != none)

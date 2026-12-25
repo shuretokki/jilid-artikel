@@ -4,9 +4,9 @@
 )
 #import "labels.typ"
 
-#let _journal = [Cakrawala Pendidikan]
-#let _field = [Jurnal Ilmiah Pendidikan]
-#let _issn = [e-ISSN 2442-8620, p-ISSN 0216-1370]
+#let journal = [Cakrawala Pendidikan]
+#let field = [Jurnal Ilmiah Pendidikan]
+#let issn = [e-ISSN 2442-8620, p-ISSN 0216-1370]
 
 /// Lay out an article for Cakrawala Pendidikan, a journal of Universitas
 /// Negeri Yogyakarta.
@@ -91,12 +91,12 @@
     header: context if here().page() > 1 {
       set text(size: 10pt, style: "italic")
       place(top + center, dy: 1.67cm)[
-        #_journal: #_field, #issue-line()
+        #journal: #field, #issue-line()
       ]
     },
     footer: context place(top + center, dy: 0.52cm, {
       set text(size: 9pt)
-      _issn
+      issn
       linebreak()
       text(size: 10pt)[#(here().page() - 1 + issue.first-page)]
     }),
@@ -149,9 +149,9 @@
     align(center, {
       // this masthead starts above page text, inside its top margin.
       place(top, dy: -1.37cm, block(width: 100%, {
-        text(size: 14pt, weight: "bold", _journal)
+        text(size: 14pt, weight: "bold", journal)
         v(below-baseline(13.2pt, 11pt))
-        strong(_field)
+        strong(field)
         v(below-baseline(12.7pt, 11pt))
         context issue-line()
         if issue.doi != none {

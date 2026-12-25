@@ -4,11 +4,11 @@
 )
 #import "labels.typ"
 
-#let _navy = rgb(0, 32, 96)
-#let _shade = rgb(222, 235, 246)
-#let _field = [Jurnal Ilmu Komputer dan Informatika]
-#let _journal = [KHAZANAH INFORMATIKA]
-#let _issn = [ISSN: 2621-038X, Online ISSN: 2477-698X]
+#let navy = rgb(0, 32, 96)
+#let shade = rgb(222, 235, 246)
+#let field = [Jurnal Ilmu Komputer dan Informatika]
+#let journal = [KHAZANAH INFORMATIKA]
+#let issn = [ISSN: 2621-038X, Online ISSN: 2477-698X]
 
 /// Lay out an article for Khazanah Informatika, a journal of Universitas
 /// Muhammadiyah Surakarta.
@@ -104,7 +104,7 @@
         .join[ ]
       pad(x: 0.63cm)[
         #(volume, issue.date).filter(part => part != none).join[ | ]
-        #h(1fr) #_journal | #_issn
+        #h(1fr) #journal | #issn
       ]
     }),
   )
@@ -160,7 +160,7 @@
     let rule = line(length: 100%, stroke: 0.5pt)
     v(0.19cm)
     align(right, block(
-      fill: _navy,
+      fill: navy,
       width: 12cm,
       inset: (x: 0.25cm, y: 0.2cm),
       text(
@@ -168,7 +168,7 @@
         size: 11pt,
         weight: "bold",
         fill: white,
-        _field,
+        field,
       ),
     ))
     v(1cm)
@@ -193,7 +193,7 @@
     set text(size: 9pt)
     set par(justify: true, leading: below-baseline(10.15pt, 9pt))
     block(
-      fill: _shade,
+      fill: shade,
       width: 100%,
       outset: (x: 0.05cm),
       inset: (

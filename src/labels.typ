@@ -3,7 +3,7 @@
 // https://ejournal.undip.ac.id/index.php/jsinbis
 // https://journals2.ums.ac.id/khif
 // https://journal.uny.ac.id/index.php/cp
-#let _closing = (
+#let closing = (
   id: (
     conflicts: "Konflik Kepentingan",
     contributions: "Kontribusi Penulis",
@@ -25,7 +25,7 @@
 )
 
 #let jnteti = (
-  id: _closing.id
+  id: closing.id
     + (
       page: "ID",
       volume: "Volume",
@@ -38,7 +38,7 @@
       keywords: "KATA KUNCI",
       references: "Referensi",
     ),
-  en: _closing.en
+  en: closing.en
     + (
       page: "EN",
       volume: "Volume",
@@ -53,14 +53,14 @@
 )
 
 #let jsinbis = (
-  id: _closing.id
+  id: closing.id
     + (
       received: "Naskah Diterima",
       accepted: "Diterima Publikasi",
       abstract: "Abstrak",
       keywords: "Kata kunci",
     ),
-  en: _closing.en
+  en: closing.en
     + (
       received: "Received",
       accepted: "Accepted",
@@ -70,7 +70,7 @@
 )
 
 #let khazanah-informatika = (
-  id: _closing.id
+  id: closing.id
     + (
       received: "submitted",
       revised: "revised",
@@ -78,7 +78,7 @@
       contact: "korespondensi",
       keywords: "Kata Kunci",
     ),
-  en: _closing.en
+  en: closing.en
     + (
       received: "submitted",
       revised: "revised",
@@ -91,7 +91,7 @@
 )
 
 #let cakrawala-pendidikan = (
-  id: _closing.id
+  id: closing.id
     + (
       received: "Masuk",
       revised: "Direvisi",
@@ -102,7 +102,7 @@
       abstract: "Abstrak",
       keywords: "Kata Kunci",
     ),
-  en: _closing.en
+  en: closing.en
     + (
       received: "Received",
       revised: "Revised",
