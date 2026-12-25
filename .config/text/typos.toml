@@ -1,2 +1,8 @@
 [files]
-extend-exclude = ["flake.lock", ".beads/"]
+extend-exclude = ["flake.lock", ".beads/", ".local/", "tests/", "template/", "src/labels.typ", "src/jnteti.csl", "LICENSES/"]
+
+[default.extend-words]
+jilid = "jilid"
+
+[default]
+extend-ignore-re = ['''\b[Jj]urnal\b''', '''TeX Gyre Heros''']

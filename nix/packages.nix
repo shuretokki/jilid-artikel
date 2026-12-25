@@ -26,4 +26,12 @@ pkgs:
   (pkgs.callPackage ./pkgs/specscore.nix { })
   pkgs.beads
   pkgs.knope
+  pkgs.typst
+  pkgs.typstyle
+  pkgs.tinymist
+  pkgs.gh
+  pkgs.jq
 ]
+++ pkgs.lib.optional (pkgs.stdenv.hostPlatform.system == "x86_64-linux") (
+  pkgs.callPackage ./pkgs/tytanic.nix { }
+)

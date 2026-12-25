@@ -1,6 +1,10 @@
 [package]
 changelog = "CHANGELOG.md"
-versioned_files = [{ path = "version.txt", regex = '(?<version>\d+\.\d+\.\d+)' }]
+versioned_files = [
+  { path = "typst.toml", regex = '(?m)^version = "(?<version>\d+\.\d+\.\d+)"' },
+  { path = "README.md", regex = '@preview/jilid-artikel:(?<version>\d+\.\d+\.\d+)' },
+  { path = "template/main.typ", regex = '@preview/jilid-artikel:(?<version>\d+\.\d+\.\d+)' },
+]
 
 [[workflows]]
 name = "prepare-release"

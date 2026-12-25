@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "jilid_artikel",
+  "project_id": "e3114233-f592-4283-89e8-e9682cefffd1"
+}

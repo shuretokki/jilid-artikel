@@ -17,3 +17,8 @@
 "aqua:koalaman/shellcheck" = "0.12.0"
 "github:gregoryraymond/just-shellcheck" = "0.1.0"
 "pipx:yamllint" = "1.37.1"
+"aqua:typst/typst" = "0.15.1"
+"aqua:typstyle-rs/typstyle" = "0.15.1"
+"aqua:Myriad-Dreamin/tinymist" = "0.15.8"
+"github:typst-community/tytanic" = { version = "0.4.1", bin = "tt" }
+"aqua:cli/cli" = { version = "2.101.0", bin = "gh" }

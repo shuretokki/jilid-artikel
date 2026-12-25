@@ -15,6 +15,8 @@ set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 [group("pm")]
 mod pm '.config/just/pm.just'
 
+import '.config/just/typst.just'
+
 root := justfile_directory()
 system := os() + "/" + arch()
 in_ci := env("CI", "false")
@@ -26,7 +28,7 @@ alias l := lint
 [arg("mode", pattern="standard|full")]
 [group("checks")]
 [parallel]
-check mode="standard": lint actions links
+check mode="standard": lint actions links typst-check
 # Run text, YAML and recipe linters.
 [group("checks")]
 [parallel]
