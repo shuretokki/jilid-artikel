@@ -1,0 +1,18 @@
+_commit: v0.1.37
+_src_path: gh:shuretokki/scaffolder
+agent_setup: false
+conduct_contact: https://github.com/shuretokki/jilid-artikel/security
+copyright_holder: Tri Rianto Utomo
+description: Journal articles for Indonesian university journals.
+docker_development: false
+framework: none
+github_repo: shuretokki/jilid-artikel
+languages: []
+management_tools: true
+platforms:
+- linux
+- windows
+project_name: jilid-artikel
+release: true
+renovate: false
+
