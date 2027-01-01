@@ -48,19 +48,15 @@ To use an existing file, add this at its top:
 
 ## Change journals
 
-Every journal takes these same options. Replace `jnteti` in your import and
-your show rule with another function name:
+In `template/main.typ`, replace `journals.jnteti` with
+`journals.jsinbis`, `journals.khazanah-informatika` or
+`journals.cakrawala-pendidikan`. Edit `english.typ` for Cakrawala
+Pendidikan and `indonesian.typ` for other layouts. JSINBIS uses both
+abstracts and keyword lists. Replace sample author details in either
+language. Add `short-title` only when a running title needs shortening.
+Leave issue details and editorial dates out until your editor supplies them.
 
-```typ no-run
-#import "@preview/jilid-artikel:0.1.1": jsinbis
-
-#show: jsinbis.with(
-  // keep your options here.
-)
-```
-
-JSINBIS prints its abstract in English and Indonesian. Give both, and each
-other journal picks whichever matches `lang`:
+For existing documents, supply both languages with these options.
 
 ```typ no-run
 #show: jsinbis.with(
