@@ -90,6 +90,9 @@ other journal picks whichever matches `lang`:
 - `fonts`: `body`, plus `heading` for `jnteti` or `header` for `jsinbis` and
   `khazanah-informatika`.
 
+Ordinary tables continue across columns and pages. Keep floating
+tables and tables spanning both columns short enough to fit one page.
+
 To let a table or figure span both columns, add `scope: "parent"` to its
 `figure`.
 
