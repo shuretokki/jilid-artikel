@@ -102,6 +102,10 @@ To let a table or figure span both columns, add `scope: "parent"` to its
 | `jsinbis` | Times New Roman, Cambria |
 | `khazanah-informatika` | Garamond, Times New Roman |
 
+For a portable draft, set `fonts: "bundled"` in any layout. This uses
+Libertinus Serif for every role. Line breaks and page counts can change.
+Restore journal fonts before checking submission formatting.
+
 Where a font is missing, such as in Typst's web app, upload it to your project
 or choose another. EB Garamond is a free stand-in for Garamond.
 

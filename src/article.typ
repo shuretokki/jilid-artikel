@@ -7,7 +7,7 @@
 /// - authors (array, dictionary): Authors as written by a user.
 /// - issue (dictionary): Issue details.
 /// - dates (dictionary): Editorial dates.
-/// - fonts (dictionary): Font overrides.
+/// - fonts (dictionary, str): Font overrides or `"bundled"`.
 /// - default-fonts (dictionary): Journal fonts.
 /// -> dictionary
 #let prepare(
@@ -58,7 +58,14 @@
     dates: dates
       .pairs()
       .filter(((key, date)) => date != none and key in words),
-    fonts: check-group("fonts", fonts, default-fonts),
+    fonts: if fonts == "bundled" {
+      default-fonts
+        .keys()
+        .map(key => (key, "Libertinus Serif"))
+        .to-dict()
+    } else {
+      check-group("fonts", fonts, default-fonts)
+    },
   )
 }
 

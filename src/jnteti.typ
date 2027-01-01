@@ -48,7 +48,8 @@
   bibliography: none,
   /// Content after all references. -> none | content
   appendix: none,
-  /// Fonts for `body` and `heading`. -> dictionary
+  /// Fonts for `body` and `heading`, or `"bundled"`.
+  /// -> dictionary | str
   fonts: (:),
   /// Article language, `"id"` or `"en"`. -> str
   lang: "id",
