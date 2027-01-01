@@ -170,3 +170,34 @@
     #context caption.counter.display(caption.numbering)#end
   ]
 }
+
+/// Let inline tables split and reject floats taller than one page.
+///
+/// - body (content): Article with journal figure styles.
+/// -> content
+#let paginate-tables(body) = {
+  let tables = figure.where(kind: table)
+  show figure.where(kind: table, scope: "column"): set figure(
+    placement: none,
+  )
+  show tables: set block(breakable: true)
+  show tables: it => context {
+    if it.placement != none {
+      let margin = page.margin
+      let width = page.width - margin.left.length - margin.right.length
+      if it.scope == "column" and page.columns == 2 {
+        width = (width - columns.gutter.length) / 2
+      }
+      let height = (
+        page.height - margin.top.length - margin.bottom.length
+      )
+      assert(
+        measure(it, width: width).height <= height,
+        message: "jilid-artikel: split this floating table or use "
+          + "`scope: \"column\", placement: none`",
+      )
+    }
+    it
+  }
+  body
+}

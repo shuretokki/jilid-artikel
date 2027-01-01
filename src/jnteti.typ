@@ -1,6 +1,6 @@
 #import "article.typ": (
   affiliation-lines, author-line, caption-label, closing, in-language,
-  prepare,
+  paginate-tables, prepare,
 )
 #import "labels.typ"
 
@@ -158,6 +158,7 @@
     numbering: "I",
     supplement: words.table,
   )
+  show: paginate-tables
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure(supplement: words.figure)
   show figure.caption: it => context {

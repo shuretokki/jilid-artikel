@@ -1,6 +1,6 @@
 #import "article.typ": (
   affiliation-lines, author-line, below-baseline, caption-label,
-  closing, header-rule-tables, in-language, prepare,
+  closing, header-rule-tables, in-language, paginate-tables, prepare,
 )
 #import "labels.typ"
 
@@ -135,6 +135,7 @@
   set figure(placement: auto, gap: below-baseline(12pt, 9pt))
   set place(clearance: 1.2em)
   show figure.where(kind: table): set figure(supplement: words.table)
+  show: paginate-tables
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure(supplement: words.figure)
   show figure.caption: it => context {
