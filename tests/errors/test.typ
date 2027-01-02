@@ -1,5 +1,5 @@
 // > Compile-only.
-#import "/lib.typ": jnteti
+#import "/lib.typ": jiki, jnteti
 #import "/tests/assets/fonts.typ": fonts
 
 #let author = (name: "Penulis", affiliation: [Universitas])
@@ -35,4 +35,11 @@
   "need `id`",
   abstract: (en: [Abstract]),
   fonts: fonts,
+)
+
+#assert(catch(() => jiki(lang: "id", [])).contains("English"))
+#assert(catch(() => jiki(anonymous: false, [])).contains("author"))
+#assert.eq(
+  catch(() => jiki(fonts: (body: "Libertinus Serif"), [])),
+  none,
 )

@@ -2,6 +2,7 @@
 
 /// Check the options that every journal shares and fill in defaults.
 ///
+/// - anonymous (bool): Omit author data during blind review.
 /// - labels (dictionary): Journal wording for each language.
 /// - lang (str): Article language.
 /// - authors (array, dictionary): Authors as written by a user.
@@ -11,6 +12,7 @@
 /// - default-fonts (dictionary): Journal fonts.
 /// -> dictionary
 #let prepare(
+  anonymous: false,
   labels: (:),
   lang: "id",
   authors: (),
@@ -23,7 +25,7 @@
     lang in labels,
     message: "jilid-artikel: `lang` must be \"id\" or \"en\"",
   )
-  let authors = check-authors(authors)
+  let authors = if anonymous { () } else { check-authors(authors) }
   let places(author) = if type(author.affiliation) == array {
     author.affiliation
   } else { (author.affiliation,) }
