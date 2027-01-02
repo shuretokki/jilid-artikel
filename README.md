@@ -5,6 +5,7 @@ Unofficial article layouts for Indonesian university journals.
 | Function | Journal | Publisher |
 | --- | --- | --- |
 | `cakrawala-pendidikan` | [Cakrawala Pendidikan](https://journal.uny.ac.id/index.php/cp) | Universitas Negeri Yogyakarta |
+| `jiki` | [Jurnal Ilmu Komputer dan Informasi](https://jiki.cs.ui.ac.id/) | Universitas Indonesia |
 | `jnteti` | [Jurnal Nasional Teknik Elektro dan Teknologi Informasi](https://jurnal.ugm.ac.id/v3/JNTETI) | Universitas Gadjah Mada |
 | `jsinbis` | [Jurnal Sistem Informasi Bisnis](https://ejournal.undip.ac.id/index.php/jsinbis) | Universitas Diponegoro |
 | `khazanah-informatika` | [Khazanah Informatika](https://journals2.ums.ac.id/khif) | Universitas Muhammadiyah Surakarta |
@@ -49,9 +50,9 @@ To use an existing file, add this at its top:
 ## Change journals
 
 In `template/main.typ`, replace `journals.jnteti` with
-`journals.jsinbis`, `journals.khazanah-informatika` or
+`journals.jiki`, `journals.jsinbis`, `journals.khazanah-informatika` or
 `journals.cakrawala-pendidikan`. Edit `english.typ` for Cakrawala
-Pendidikan and `indonesian.typ` for other layouts. JSINBIS uses both
+Pendidikan or JIKI and `indonesian.typ` for other layouts. JSINBIS uses both
 abstracts and keyword lists. Replace sample author details in either
 language. Add `short-title` only when a running title needs shortening.
 Leave issue details and editorial dates out until your editor supplies them.
@@ -64,6 +65,21 @@ For existing documents, supply both languages with these options.
   keywords: (id: ("Satu", "Dua"), en: ("One", "Two")),
 )
 ```
+
+## JIKI drafts
+
+Use `journals.jiki` for English drafts only. [JIKI submission rules](https://jiki.cs.ui.ac.id/index.php/jiki/about/submissions)
+request Word or LaTeX. Use a title in title case, a single paragraph of
+150–250 words and three to five keywords. Cite every table and figure.
+
+Blind review hides author records, PDF author metadata, contributions
+and acknowledgments. Check your prose, citations, file names and figures
+for identifying details. Set `anonymous: false` only for production.
+Supply authors then. Issue fields and editorial dates stay off drafts.
+
+This layout uses 11 pt Times New Roman, two A4 columns and IEEE
+references. Margins of 2.5 cm, an 8 mm gutter and a 16 pt title are
+layout choices. Split tall tables into shorter floats before submission.
 
 ## Options
 
@@ -82,7 +98,7 @@ For existing documents, supply both languages with these options.
   are added for you.
 - `bibliography`, `appendix`: references, then any extra content.
 - `lang`: `"id"` for Indonesian or `"en"` for English. This changes every
-  label. `cakrawala-pendidikan` starts with `"en"`, all others with `"id"`.
+  label. `jiki` requires English. `cakrawala-pendidikan` starts with `"en"`, all others with `"id"`.
 - `fonts`: `body`, plus `heading` for `jnteti` or `header` for `jsinbis` and
   `khazanah-informatika`.
 
@@ -94,6 +110,7 @@ To let a table or figure span both columns, add `scope: "parent"` to its
 | Function | Fonts |
 | --- | --- |
 | `cakrawala-pendidikan` | Times New Roman |
+| `jiki` | Times New Roman |
 | `jnteti` | Times New Roman, Arial |
 | `jsinbis` | Times New Roman, Cambria |
 | `khazanah-informatika` | Garamond, Times New Roman |

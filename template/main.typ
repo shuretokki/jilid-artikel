@@ -1,8 +1,8 @@
 #import "@preview/jilid-artikel:0.1.1" as journals
 
-// choose jnteti, jsinbis, khazanah-informatika or cakrawala-pendidikan.
+// choose jnteti, jiki, jsinbis, khazanah-informatika or cakrawala-pendidikan.
 #let journal = journals.jnteti
-#let english = journal == journals.cakrawala-pendidikan
+#let english = journal in (journals.cakrawala-pendidikan, journals.jiki)
 
 #show: journal.with(
   title: if english {
